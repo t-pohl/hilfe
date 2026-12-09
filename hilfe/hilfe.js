@@ -1,9 +1,9 @@
 // The page behind a QR code: a title and the helps, each folded until tapped.
 // No login and no common/api.js (that one sends a 401 to the login form).
-// The page is <base>/h/<id> and reads <base>/h/<id>.json: on GitHub Pages
-// (scripts/lib/qrhilfe/site.py) a file, on the NAS a route. The help HTML in it
-// is cleaned (scripts/lib/qrhilfe/sanitize.py), so an image in it is one of
-// ours (bilder/<name>, on the NAS /h/bilder/<name>), a video one of ours
+// The page is <base>/h/<id> on GitHub Pages and reads <base>/h/<id>.json beside
+// it (both made by scripts/lib/qrhilfe/site.py). The help HTML in it is
+// cleaned (scripts/lib/qrhilfe/sanitize.py), so an image in it is one of
+// ours (bilder/<name>), a video one of ours
 // (videos/<name>, made a player here) and a formula is TeX source for
 // common/tex.js. Every path is relative: the site may live below a path.
 
