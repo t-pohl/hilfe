@@ -1,0 +1,133 @@
+/* The help page, read on a pupil's iPad held at arm's length: large type, the
+   whole width a bar can take, one tap target per help. */
+
+body { min-height: 100dvh; }
+
+.top {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+  padding-top: max(12px, env(safe-area-inset-top));
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+.top h1 {
+  flex: 1; min-width: 0; margin: 0;
+  font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere;
+}
+
+/* A switch: light with the knob left, dark with it right. The knob carries the
+   icon of the mode that is on; the track shows the other one, muted, on the
+   side the knob would go to. */
+.theme {
+  position: relative; flex: none; width: 68px; min-height: 36px; height: 36px;
+  padding: 0; border-radius: 18px; background: var(--bg); color: var(--muted);
+}
+.theme svg {
+  width: 18px; height: 18px; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.theme .moon { fill: currentColor; stroke: none; }
+.theme > svg { position: absolute; top: 50%; transform: translateY(-50%); }
+.theme > .sun { left: 9px; }
+.theme > .moon { right: 9px; }
+.theme .knob {
+  position: absolute; top: 3px; left: 3px; width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--surface); color: #d98a00;
+  border: 1px solid var(--border); box-sizing: border-box;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); transition: transform 0.15s;
+}
+.theme .knob svg { width: 18px; height: 18px; }
+.theme .knob .moon { display: none; }
+.theme[aria-pressed="true"] .knob { transform: translateX(32px); color: var(--fg); }
+.theme[aria-pressed="true"] .knob .sun { display: none; }
+.theme[aria-pressed="true"] .knob .moon { display: block; }
+
+main {
+  max-width: 820px; margin: 0 auto;
+  padding: 16px max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+#notice { color: var(--muted); text-align: center; font-size: 1.1rem; }
+
+#helps { display: grid; gap: 12px; }
+
+details {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+}
+summary {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 10px 44px; position: relative;
+  font-size: 1.15rem; font-weight: 600; text-align: center;
+  cursor: pointer; list-style: none;
+  -webkit-user-select: none; user-select: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "›"; position: absolute; right: 18px; font-size: 1.5rem;
+  color: var(--muted); transition: transform 0.15s;
+}
+details[open] summary { background: var(--surface-2); }
+details[open] summary::after { transform: rotate(90deg); }
+
+.body {
+  padding: 14px 20px 18px; font-size: 1.15rem; line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.body > :first-child { margin-top: 0; }
+.body > :last-child { margin-bottom: 0; }
+.body p, .body div { margin: 0 0 0.6em; }
+.body ul, .body ol { margin: 0 0 0.6em; padding-left: 1.4em; }
+.body .empty { color: var(--muted); }
+
+/* Images take the width of the help, never more than they have; a tap shows
+   them on the whole screen. */
+.body img {
+  display: block; max-width: 100%; height: auto; margin: 0.4em auto;
+  border-radius: 6px; cursor: zoom-in;
+}
+
+#viewer {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: #000;
+}
+#viewer::backdrop { background: #000; }
+#viewer[open] { display: flex; align-items: center; justify-content: center; }
+/* The whole screen, a small sketch too: contain keeps its proportions. */
+#viewer img {
+  width: 100%; height: 100%; object-fit: contain; cursor: zoom-out;
+}
+#viewer-close {
+  position: fixed; z-index: 1;
+  top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right));
+  width: 48px; height: 48px; padding: 0; border-radius: 50%;
+  border: 0; background: rgb(255 255 255 / 0.85); color: #000; font-size: 1.4rem;
+}
+
+/* A formula of its own line is centred, and scrolls sideways itself when it
+   is wider than the help - the page never does. */
+.body .tex-display { display: block; overflow-x: auto; overflow-y: hidden; }
+.body .tex-display .katex-display { margin: 0.5em 0; }
+.body .katex { font-size: 1.1em; }
+
+/* A video as in the Calliope animation pages: the clip as wide as the help,
+   under it pill buttons to play, start again and slow down. */
+.body .player { display: grid; gap: 10px; margin: 0.4em 0 0.8em; }
+.body video {
+  display: block; width: 100%; height: auto; max-height: 70dvh;
+  border-radius: 10px; background: #d6d6d6;
+}
+.video-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.video-controls button {
+  min-height: 40px; padding: 6px 14px; border-radius: 999px;
+  font-size: 0.95rem; background: var(--surface); color: var(--fg);
+}
+.video-controls button:hover { border-color: var(--accent); }
+.video-controls button.primary {
+  background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600;
+}
+.video-controls button[aria-pressed="true"] {
+  background: var(--surface-2); border-color: var(--accent); font-weight: 600;
+}
+.video-controls .label { color: var(--muted); font-size: 0.9rem; margin-left: 6px; }
