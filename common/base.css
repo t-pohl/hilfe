@@ -101,3 +101,11 @@ input, select {
   border: 0; background: none; color: var(--fg);
 }
 .nav-back svg { width: 24px; height: 24px; }
+
+/* Sichtschutz (common/sichtschutz.js): while the page is away, plain grey. The
+   body is hidden as a whole; a modal dialog is visible by the browser's own
+   style, not by inheritance, so it and its backdrop are named as well. */
+:root.sichtschutz { background: #8c8c8c; }
+:root.sichtschutz body,
+:root.sichtschutz dialog,
+:root.sichtschutz ::backdrop { visibility: hidden; }
