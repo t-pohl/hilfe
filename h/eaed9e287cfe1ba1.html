@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <!-- GitHub Pages sets no headers; the NAS sends the same policy as one. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Hilfe</title>
+  <!-- Relative paths: the page is <base>/h/<id>, its files are <base>/hilfe/ and
+       <base>/common/, with <base> empty on the NAS and /hilfe on GitHub Pages. -->
+  <link rel="icon" href="../common/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="../common/base.css">
+  <link rel="stylesheet" href="../hilfe/hilfe.css?v=3">
+  <script src="../hilfe/theme.js?v=3"></script>
+  <script type="module" src="../hilfe/hilfe.js?v=3"></script>
+</head>
+<body>
+  <header class="top">
+    <h1 id="title">Hilfe</h1>
+    <!-- Sun and moon as SVG, not as characters: iPadOS draws ☀ as an emoji, larger
+         than the knob. The knob shows the mode that is on, the track the other. -->
+    <button type="button" id="theme" class="theme" aria-label="Hell oder dunkel"
+            title="Hell oder dunkel">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z"/></svg>
+      <span class="knob"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z"/></svg></span>
+    </button>
+  </header>
+  <main>
+    <p id="notice" role="status">Lädt …</p>
+    <div id="helps"></div>
+  </main>
+
+  <!-- An image of a help, as large as the screen allows. -->
+  <dialog id="viewer" aria-label="Bild">
+    <button type="button" id="viewer-close" aria-label="Schließen">✕</button>
+    <img id="viewer-image" alt="">
+  </dialog>
+</body>
+</html>
